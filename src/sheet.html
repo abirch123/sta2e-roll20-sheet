@@ -6204,8 +6204,9 @@ Important Roll20 conventions:
   <div class="sheet-type-content sheet-type-gm">
     <div id="sheet-gm-controls" class="sheet-section sheet-jump-target">
       <h2>GM CONTROLS</h2>
-      <p class="sheet-extask-gm-hint sheet-enhanced-only">Use this panel on <strong>STA-Control</strong> to set shared roll defaults, adjust Momentum/Threat, and hide or reveal the player-facing Threat total.</p>
-      <p class="sheet-local-note sheet-standard-only">Track Momentum and Threat manually. Share difficulty, complication range and scene updates with players. Each sheet has its own roll settings.</p>
+      <p class="sheet-extask-gm-hint sheet-enhanced-only"><strong>Before play</strong> &mdash; Keep one GM-only character named <strong>STA-Control</strong>. Enable Enhanced mode here and on participating sheets. Set the shared defaults below. Enter <strong>!sta-syncpool</strong> in chat to check the totals.</p>
+      <p class="sheet-extask-gm-hint sheet-enhanced-only"><strong>After a roll</strong> &mdash; The Mod charges purchased officer dice. Use <strong>+ Mom</strong> to bank unspent Momentum (up to 6). Use <strong>Hide</strong> to show players a ? in place of the Threat total.</p>
+      <p class="sheet-local-note sheet-standard-only"><strong>Before a roll</strong> &mdash; Tell players the Difficulty and Complication Range to set on their own sheets. A range of 3 means 18&ndash;20. Track dice costs, Threat and unspent Momentum here by hand. These values stay on this record.</p>
       <div class="sheet-gm-grid">
         <div class="sheet-gm-field">
           <label>Difficulty</label>
@@ -6265,7 +6266,8 @@ Important Roll20 conventions:
         </label>
       </div>
       <div class="sheet-scene-traits-gm-content">
-      <p class="sheet-extask-gm-hint sheet-enhanced-only">Use these as shared reminders only. Trait effects are still applied manually by the GM/players. <strong>Active</strong> is intentionally last because enabling it will start auto-syncing the slot to player/NPC sheets.</p>
+      <p class="sheet-extask-gm-hint sheet-enhanced-only">Fill in a trait before checking <strong>Active</strong>. Use <strong>Hidden</strong> to keep it off player sheets, or <strong>Hidden + Unknown</strong> for a colored placeholder. Keep secrets in <strong>GM Note</strong>. Active edits sync automatically. Use <strong>Sync</strong> to refresh stale cards. Apply effects manually.</p>
+      <p class="sheet-local-note sheet-standard-only">Use these slots as private reminders. Tell the table which traits apply and when they expire. Share public notes manually. Visibility flags do not send anything.</p>
       <p class="sheet-local-note sheet-standard-only">Record traits and notes here. Tell players which traits are visible.</p>
       <div class="sheet-scene-traits-gm-slots">
         <!-- Scene Trait Slot 1 -->
@@ -6652,7 +6654,8 @@ Important Roll20 conventions:
       </label>
     </div>
     <div class="sheet-extask-gm-content">
-      <p class="sheet-extask-gm-hint">Track round flow, initiative, and turn counts for starship or personal conflicts. Ship-specific state (target, range, defense modes) is on the Starship sheet.</p>
+      <p class="sheet-extask-gm-hint">Set each side’s total turns. After each action, update Turns Used, Turn (Index) and Side Acting. At the next round, advance Round and reset the turn counts manually.</p>
+      <p class="sheet-extask-gm-hint sheet-enhanced-only">On each participating Starship, use <strong>New round</strong> to clear round effects. <strong>New scene</strong> also resets defenses and scene resources. For opposed fire, resolve defense in chat and review the GM damage prompt before applying a hit.</p>
       <div class="sheet-starship-grid4">
         <div class="sheet-field sheet-field--tightnum"><label>Round</label><input type="number" name="attr_starship_conflict_round" value="1" /></div>
         <div class="sheet-field sheet-field--tightnum"><label>Turn (Index)</label><input type="number" name="attr_starship_conflict_turn_index" value="1" /></div>
@@ -6689,8 +6692,9 @@ Important Roll20 conventions:
       </label>
     </div>
     <div class="sheet-extask-gm-content">
-    <p class="sheet-extask-gm-hint sheet-enhanced-only">Use this on <strong>STA-Control</strong>. Mark a task <strong>Active</strong> to show it to players, then click <strong>Sync</strong> to push the current task state. The API auto-detects breakthroughs when progress changes.</p>
-    <p class="sheet-local-note sheet-standard-only">Track progress and breakthroughs here. Players enter task details on their own sheets.</p>
+    <p class="sheet-extask-gm-hint sheet-enhanced-only">Set Name, Max, Difficulty and Resistance, then check <strong>Active</strong>. Use <strong>Sync</strong> to refresh the player view. After each roll, enter the new <strong>Progress</strong> yourself. The Mod marks reached breakthroughs. <strong>Display Always</strong> reveals a public note early.</p>
+    <p class="sheet-extask-gm-hint sheet-enhanced-only">Use <strong>Apply BT1</strong> for the first breakthrough’s Difficulty and Resistance changes, and the matching button for each later one. <strong>Complete</strong> removes the task from player sheets and keeps the GM record. <strong>Clear</strong> erases the slot.</p>
+    <p class="sheet-local-note sheet-standard-only">Announce the difficulty and resistance. After each roll, update Progress, mark reached breakthroughs and apply their effects by hand. Tell players the new totals. Each sheet keeps its own task notes.</p>
     <div class="sheet-extask-gm-slots">
     <!-- ── GM SLOT 1 ── -->
     <div class="sheet-extask-gm-slot">

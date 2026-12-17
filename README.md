@@ -2,7 +2,16 @@
 
 Track your crew, roll tasks and assists, and run starship encounters. The officer sheet, roll console and bridge share a dark instrument display inspired by *Strange New Worlds* and the second edition personnel file.
 
-**[RC8 playtest release](https://github.com/abirch123/sta2e-roll20-sheet/releases/tag/2026-12-16-rc8)** · [Setup guide](docs/roll20-setup.md) · [Current test coverage](docs/validation.md)
+**[RC9 playtest release](https://github.com/abirch123/sta2e-roll20-sheet/releases/tag/2026-12-16-rc9)** · [Setup guide](docs/roll20-setup.md) · [Current test coverage](docs/validation.md)
+
+## Guides
+
+- [Install, upgrade or make your first roll](docs/roll20-setup.md)
+- [Use each page](docs/character-types.md) · [Character](docs/character-types.md#character) · [Talents](docs/character-types.md#talents) · [Supporting](docs/character-types.md#supporting) · [Starship](docs/character-types.md#starship) · [NPC](docs/character-types.md#npc) · [GM Sheet](docs/character-types.md#gm-sheet)
+- **[GM guide](docs/gm-guide.md)** · [Pools](docs/gm-guide.md#pools) · [Traits](docs/gm-guide.md#traits) · [Turns](docs/gm-guide.md#turns) · [Tasks](docs/gm-guide.md#tasks) · [Ship combat](docs/gm-guide.md#ship-combat) · [Troubleshooting](docs/gm-guide.md#if-something-stalls)
+- [Enhanced Mod commands](docs/api-commands.md)
+
+Both ZIPs include these guides in the `docs` folder. Open the Markdown files in a text editor or use the links above to read them on GitHub.
 
 ## Choose your download
 
@@ -10,8 +19,8 @@ Use the **game creator’s** Roll20 plan. If the GM has already installed the sh
 
 | Creator plan | Download | First step |
 | --- | --- | --- |
-| Free or Plus | [Free-Plus ZIP](https://github.com/abirch123/sta2e-roll20-sheet/releases/download/2026-12-16-rc8/STA2e-Roll20-Free-Plus-2026-12-16-rc8.zip) | Extract the ZIP and open `STA2e-Companion.html` in a desktop browser beside Roll20. |
-| Pro or Elite | [Pro-Elite ZIP](https://github.com/abirch123/sta2e-roll20-sheet/releases/download/2026-12-16-rc8/STA2e-Roll20-Pro-Elite-2026-12-16-rc8.zip) | Start with a test game and follow [Install and check a character](docs/roll20-setup.md#install-and-check-a-character). |
+| Free or Plus | [Free-Plus ZIP](https://github.com/abirch123/sta2e-roll20-sheet/releases/download/2026-12-16-rc9/STA2e-Roll20-Free-Plus-2026-12-16-rc9.zip) | Extract the ZIP and open `STA2e-Companion.html` in a desktop browser beside Roll20. |
+| Pro or Elite | [Pro-Elite ZIP](https://github.com/abirch123/sta2e-roll20-sheet/releases/download/2026-12-16-rc9/STA2e-Roll20-Pro-Elite-2026-12-16-rc9.zip) | Start with a test game and follow [Install and check a character](docs/roll20-setup.md#install-and-check-a-character). |
 
 Both ZIPs include `START-HERE.txt`. The two **Source code** archives GitHub adds to a release are for developers.
 
@@ -42,7 +51,7 @@ The screenshots use fictional example records rendered locally. The [character t
 
 ## Playtest status
 
-RC8 is a prerelease. Use a game copy and keep backups. Local automation covers both downloads and three browser engines. Solo Roll20 sessions tested earlier builds. The final hosted RC8 review and independent multiplayer checks are still open, including private rolls, simultaneous station assignments and opposed damage. See the [test checklist](docs/validation.md).
+RC9 is a prerelease. Use a game copy and keep backups. Local automation covers both downloads and three browser engines. Solo Roll20 sessions tested earlier builds. The final hosted RC9 review and independent multiplayer checks are still open, including private rolls, simultaneous station assignments and opposed damage. See the [test checklist](docs/validation.md).
 
 If you [report a problem](https://github.com/abirch123/sta2e-roll20-sheet/issues), include the edition, release, browser, steps and expected result. Leave out campaign links, personal notes, character exports and credentials.
 
@@ -54,10 +63,10 @@ Developers need Node.js 24, Python 3.12 or later, and the Playwright browsers. P
 npm ci
 npx playwright install chromium firefox webkit
 npm test
-npm run release -- --version 2026-12-16-rc8
+npm run release -- --version 2026-12-16-rc9
 ```
 
-The release command places both packages and a validation report with SHA-256 hashes in your Downloads folder. To compare existing files with a clean build, run `npm test -- --version 2026-12-16-rc8 --verify-dir ~/Downloads` from the matching tag. Use a new version after changing the packages.
+The release command places both packages and a validation report with SHA-256 hashes in your Downloads folder. To compare existing files with a clean build, run `npm test -- --version 2026-12-16-rc9 --verify-dir ~/Downloads` from the matching tag. Use a new version after changing the packages.
 
 The [sheet source](src), [companion](scripts/companion) and [architecture notes](docs/sheet-architecture.md) describe how the editions fit together. The [automated checks](.github/workflows/validate.yml) run without a Roll20 account.
 

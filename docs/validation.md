@@ -8,13 +8,13 @@ Follow the [build instructions](../README.md#build-both-zips). The release comma
 
 Local tests use a simulated Roll20 host. They check the generated chat commands, scripted permissions, dice, costs and state changes. The browser tests load the files directly. Only a game session can confirm what Roll20 renders, which players actually receive whispers and what survives a sandbox restart.
 
-### RC8 playtest status
+### RC9 playtest status
 
 Both ZIPs matched a fresh local build. The checks passed on Chromium, Firefox and WebKit, alongside 47 Node tests and three Python tests. These tests use simulated Roll20 data.
 
 Earlier single-GM sessions in Roll20 confirmed chat commands, a GM whisper, a Standard roll and assist, buying dice, a crew assignment, Sensor Sweep and a breakthrough. The RC7 visual pass showed an empty portrait fallback, the new console, station actions and GM controls. RC8 adjusts bridge spacing, secondary panels and the size of show and hide controls.
 
-The final RC8 reload in Roll20 still needs confirmation. Independent players are needed to verify whisper privacy, simultaneous seat assignments, permissions and opposed combat. A Free or Plus game creator and live Firefox session remain to be tested.
+The final RC9 reload in Roll20 still needs confirmation. Independent players are needed to verify whisper privacy, simultaneous seat assignments, permissions and opposed combat. A Free or Plus game creator and live Firefox session remain to be tested.
 
 ### Repeat the visual check
 

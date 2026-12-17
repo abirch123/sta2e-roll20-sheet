@@ -18,9 +18,12 @@ test('one command builds two isolated and reproducible editions without replacin
   const read=(archive,path)=>execFileSync('python3',['-c',
     'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); sys.stdout.buffer.write(z.read(sys.argv[2]) if len(sys.argv)>2 else "\\n".join(z.namelist()).encode())',
     join(folder,archive),...(path?[path]:[])],{encoding:'utf8',maxBuffer:3000000});
-  assert.deepEqual(read(pro).split('\n').sort(), ['START-HERE.txt','docs/api-commands.md','docs/character-types.md',
-    'docs/roll20-setup.md','src/api-script.js','src/sheet.css','src/sheet.html']);
-  assert.deepEqual(read(free).split('\n').sort(),['Roll20-Macros.txt','STA2e-Companion.html','START-HERE.txt',
+  const guides=['docs/api-commands.md','docs/character-types.md','docs/gm-guide.md','docs/roll20-setup.md'];
+  for (const archive of [free, pro]) {
+    for (const guide of guides) assert.equal(read(archive,guide),readFileSync(join(__dirname,'..',guide),'utf8'));
+  }
+  assert.deepEqual(read(pro).split('\n').sort(), ['START-HERE.txt',...guides,'src/api-script.js','src/sheet.css','src/sheet.html']);
+  assert.deepEqual(read(free).split('\n').sort(),['Roll20-Macros.txt','STA2e-Companion.html','START-HERE.txt',...guides,
     'standard-source/sheet.css','standard-source/sheet.html']);
   for (const archive of [free, pro]) assert.match(read(archive,'START-HERE.txt'), /\nRelease rc1\n$/);
   for(const name of ['sheet.html','sheet.css','api-script.js']) assert.equal(read(pro,'src/'+name),source(name));

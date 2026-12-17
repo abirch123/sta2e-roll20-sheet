@@ -1,14 +1,27 @@
 STA 2e for Roll20 • Pro and Elite
 =================================
 
-For the game creator. Players who join this game can use the installed sheet with a free account.
+For the game creator. Players can join with a free account. If upgrading, read “Upgrading a campaign” in docs/roll20-setup.md before changing anything.
 
-1. Start in a test game. Open the files in src with a plain-text editor. Paste sheet.html and sheet.css into Roll20's Custom sheet HTML and CSS fields with Legacy Sanitization off. Save and reload the game.
+Standard • Start here
 
-2. Create one GM-only character named exactly STA-Control. Choose GM Sheet. In Mod Scripts add or replace the STA script using src/api-script.js. Keep only one copy enabled. Save and check the console for “STA: script loaded.”
+1. Extract the ZIP. In a test game's Game Settings, choose Custom for the character sheet. Open the files in src with a plain-text editor. Paste all of sheet.html into HTML Layout and all of sheet.css into CSS Styling. Turn Legacy Sanitization off. Save and reload the tabletop.
 
-3. Check Enhanced mode on each participating record, including the tracker, ships, NPCs and existing characters. Run !sta-syncpool as GM. Leave Enhanced mode off for standalone rolls when the Mod is unavailable.
+2. Create a Journal character and give its player edit and control access. Open its Character Sheet and leave Enhanced mode off. On Character, enter ratings and select the Roll link. Choose an attribute, department, difficulty and two dice. Click Roll and confirm one chat card with the correct target. Stop here for Standard play. The GM tracks shared resources manually.
 
-4. Follow docs/roll20-setup.md for bridge configuration, upgrades and the multiplayer checklist. See docs/character-types.md and docs/api-commands.md for reference.
+Enhanced • Optional shared pools, tasks and stations
 
-Use the three files from this same ZIP together. The optional talent handout is not included. The sheet supports manual talent entry.
+3. Create one GM-only character named exactly STA-Control. Select GM Sheet and set the starting pools, difficulty and complication range.
+
+4. In Mod Scripts, add or replace the STA script using all of src/api-script.js from this ZIP. Keep only one copy enabled. Save and wait for “STA: live updates enabled.” and the sandbox ready message. “STA: script loaded.” alone is too early.
+
+5. Check Enhanced mode on each participating record, including the tracker, ships, NPCs and existing characters. Run !sta-syncpool as GM in chat. Check the whispered totals and confirm that one player task produces one result.
+
+Where to go next
+
+docs/gm-guide.md         Run a session and manage the GM Sheet.
+docs/character-types.md  Use each page and set up records.
+docs/roll20-setup.md     Configure ships, upgrade and check multiplayer play.
+docs/api-commands.md     Look up Mod commands.
+
+Manual talent entry works without the optional talent handout. No talent library is included.

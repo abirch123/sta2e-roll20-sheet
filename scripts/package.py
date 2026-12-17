@@ -97,8 +97,11 @@ def build_editions(version):
         if page.count(marker) != 1:
             raise ValueError(f"Missing or duplicated {marker} in companion template")
         page = page.replace(marker, source)
+    guides = {f"docs/{name}.md": (ROOT / f"docs/{name}.md").read_bytes()
+              for name in ("roll20-setup", "api-commands", "character-types", "gm-guide")}
     return {
         "Free-Plus": {
+            **guides,
             "START-HERE.txt": (COMPANION / "start.txt").read_bytes() + label,
             "STA2e-Companion.html": page.encode(),
             "Roll20-Macros.txt": (COMPANION / "macros.txt").read_bytes(),
@@ -106,11 +109,10 @@ def build_editions(version):
             "standard-source/sheet.css": css,
         },
         "Pro-Elite": {
+            **guides,
             "START-HERE.txt": (ROOT / "scripts/pro-start.txt").read_bytes() + label,
             "src/sheet.html": html, "src/sheet.css": css,
             "src/api-script.js": (ROOT / "src/api-script.js").read_bytes(),
-            **{f"docs/{name}.md": (ROOT / f"docs/{name}.md").read_bytes()
-               for name in ("roll20-setup", "api-commands", "character-types")},
         },
     }
 

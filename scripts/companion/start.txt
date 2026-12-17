@@ -5,13 +5,17 @@ STA 2e for Roll20 • Free and Plus
 
 2. Give the character a name. Use New record for a separate officer, ship, NPC or GM tracker. Tabs are views of the current record. The picker switches between records.
 
-3. In the Roll Console, choose an attribute, department, difficulty and number of dice. Select Focused when appropriate. Check Public Roll to share a roll or leave it unchecked for a GM whisper.
+3. On Character, enter your ratings. Select the Roll link to reach the Roll Console. Choose an attribute, department, difficulty and number of dice. Select Focused when appropriate. Check Public Roll to share a roll or leave it unchecked for a GM whisper.
 
-4. Click Roll, then Copy for Roll20. Paste in game chat and send once. Enter the individual d20 results back in the companion, separated by spaces, and click Score dice. The browser calculates the outcome. Roll locally is for a separate offline roll.
+4. Click Roll, then Copy for Roll20. If the browser selects the command instead, press Ctrl+C or Command+C. Paste in game chat and send once. Enter the individual d20 results back in the companion, separated by spaces, and click Score dice. The browser calculates the outcome. Roll locally is for a separate offline roll.
 
 5. The GM tracks Momentum, Threat, tasks, stations and damage manually. Each player keeps their own sheet. Nothing syncs with Roll20 or another browser. Roll20-Macros.txt has ready-to-paste alternatives for anyone who only wants to use chat.
 
 6. Use Export for each record you want to keep, especially before moving the file, updating the package or changing browsers. Check the save message at the top. Browser storage for local files can be cleared or blocked. Keep only one copy open for editing. Import adds a new copy of an exported record. Exports include notes, GM information and any portrait. Review a file before sharing it.
+
+7. To upgrade, export every record from the old file first. Open the new file and check the record picker. Import only missing records, one JSON file at a time. Verify names, ratings and notes before retiring the old file. Keep your exports.
+
+Read docs/character-types.md for each page and docs/gm-guide.md for running a session. Follow the companion or Standard instructions. Enhanced controls and Mod commands require the in-game edition.
 
 The standard-source folder is for sheet maintainers. Free and Plus game creators cannot paste custom HTML/CSS into Roll20. This build has not been listed in Roll20's community sheet picker. If your game creator installed the Pro/Elite edition, use the in-game sheet instead. Players can use it without individual upgrades.
 
