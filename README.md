@@ -2,7 +2,7 @@
 
 Track your crew, roll tasks and assists, and run starship encounters. The officer sheet, roll console and bridge share a dark instrument display inspired by *Strange New Worlds* and the second edition personnel file.
 
-**[RC9 playtest release](https://github.com/abirch123/sta2e-roll20-sheet/releases/tag/2026-12-16-rc9)** · [Setup guide](docs/roll20-setup.md) · [Current test coverage](docs/validation.md)
+**[RC10 playtest release](https://github.com/abirch123/sta2e-roll20-sheet/releases/tag/2026-12-16-rc10)** · [Setup guide](docs/roll20-setup.md) · [Current test coverage](docs/validation.md)
 
 ## Guides
 
@@ -19,8 +19,8 @@ Use the **game creator’s** Roll20 plan. If the GM has already installed the sh
 
 | Creator plan | Download | First step |
 | --- | --- | --- |
-| Free or Plus | [Free-Plus ZIP](https://github.com/abirch123/sta2e-roll20-sheet/releases/download/2026-12-16-rc9/STA2e-Roll20-Free-Plus-2026-12-16-rc9.zip) | Extract the ZIP and open `STA2e-Companion.html` in a desktop browser beside Roll20. |
-| Pro or Elite | [Pro-Elite ZIP](https://github.com/abirch123/sta2e-roll20-sheet/releases/download/2026-12-16-rc9/STA2e-Roll20-Pro-Elite-2026-12-16-rc9.zip) | Start with a test game and follow [Install and check a character](docs/roll20-setup.md#install-and-check-a-character). |
+| Free or Plus | [Free-Plus ZIP](https://github.com/abirch123/sta2e-roll20-sheet/releases/download/2026-12-16-rc10/STA2e-Roll20-Free-Plus-2026-12-16-rc10.zip) | Extract the ZIP and open `STA2e-Companion.html` in a desktop browser beside Roll20. |
+| Pro or Elite | [Pro-Elite ZIP](https://github.com/abirch123/sta2e-roll20-sheet/releases/download/2026-12-16-rc10/STA2e-Roll20-Pro-Elite-2026-12-16-rc10.zip) | Start with a test game and follow [Install and check a character](docs/roll20-setup.md#install-and-check-a-character). |
 
 Both ZIPs include `START-HERE.txt`. The two **Source code** archives GitHub adds to a release are for developers.
 
@@ -51,7 +51,7 @@ The screenshots use fictional example records rendered locally. The [character t
 
 ## Playtest status
 
-RC9 is a prerelease. Use a game copy and keep backups. Local automation covers both downloads and three browser engines. Solo Roll20 sessions tested earlier builds. The final hosted RC9 review and independent multiplayer checks are still open, including private rolls, simultaneous station assignments and opposed damage. See the [test checklist](docs/validation.md).
+RC10 is a prerelease. Use a game copy and keep backups. Local automation covers both downloads and three browser engines. Solo Roll20 sessions tested earlier builds. The final hosted RC10 review and independent multiplayer checks are still open, including private rolls, simultaneous station assignments and opposed damage. See the [test checklist](docs/validation.md).
 
 If you [report a problem](https://github.com/abirch123/sta2e-roll20-sheet/issues), include the edition, release, browser, steps and expected result. Leave out campaign links, personal notes, character exports and credentials.
 
@@ -63,13 +63,17 @@ Developers need Node.js 24, Python 3.12 or later, and the Playwright browsers. P
 npm ci
 npx playwright install chromium firefox webkit
 npm test
-npm run release -- --version 2026-12-16-rc9
+npm run release -- --version 2026-12-16-rc10
 ```
 
-The release command places both packages and a validation report with SHA-256 hashes in your Downloads folder. To compare existing files with a clean build, run `npm test -- --version 2026-12-16-rc9 --verify-dir ~/Downloads` from the matching tag. Use a new version after changing the packages.
+The release command places both packages and a validation report with SHA-256 hashes in your Downloads folder. To compare existing files with a clean build, run `npm test -- --version 2026-12-16-rc10 --verify-dir ~/Downloads` from the matching tag. Use a new version after changing the packages.
 
 The [sheet source](src), [companion](scripts/companion) and [architecture notes](docs/sheet-architecture.md) describe how the editions fit together. The [automated checks](.github/workflows/validate.yml) run without a Roll20 account.
 
 ## About this project
 
 This is an unofficial, fan-made tool for use with *Star Trek Adventures Second Edition*. It is independent of Modiphius Entertainment, Roll20 and the Star Trek rights holders. No rulebooks or talent database are included. You can enter talents manually.
+
+## License
+
+The original software and documentation are available under the [MIT License](LICENSE). You can use, modify and redistribute them with the included copyright and permission notice. The license does not cover third-party trademarks, rulebooks or other third-party content.
