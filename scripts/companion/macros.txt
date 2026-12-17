@@ -1,0 +1,24 @@
+STA 2e • Roll20 chat macros
+
+Paste one command line into chat. You can also save each line as a separate macro under Collections. These commands use the built-in default template. To whisper a roll to the GM, add /w gm and a space before the command.
+
+For ship rolls enter the System rating in place of the Attribute. Choose the dice pool after agreeing on costs. Track Momentum and Threat with the GM.
+
+Task • 2 dice
+&{template:default} {{name=STA 2e · Task}} {{Target=[[?{Attribute or System|8} + ?{Department|2}]]}} {{Difficulty=?{Difficulty|1}}} {{Dice=[[1d20]] [[1d20]]}}
+
+Task • 3 dice
+&{template:default} {{name=STA 2e · Task}} {{Target=[[?{Attribute or System|8} + ?{Department|2}]]}} {{Difficulty=?{Difficulty|1}}} {{Dice=[[1d20]] [[1d20]] [[1d20]]}}
+
+Task • 4 dice
+&{template:default} {{name=STA 2e · Task}} {{Target=[[?{Attribute or System|8} + ?{Department|2}]]}} {{Difficulty=?{Difficulty|1}}} {{Dice=[[1d20]] [[1d20]] [[1d20]] [[1d20]]}}
+
+Task • 5 dice
+&{template:default} {{name=STA 2e · Task}} {{Target=[[?{Attribute or System|8} + ?{Department|2}]]}} {{Difficulty=?{Difficulty|1}}} {{Dice=[[1d20]] [[1d20]] [[1d20]] [[1d20]] [[1d20]]}}
+
+Assist • 1 die
+&{template:default} {{name=STA 2e · Assist}} {{Target=[[?{Attribute or System|8} + ?{Department|2}]]}} {{Die=[[1d20]]}}
+
+Each die at or below Target scores one success. A natural 1 scores two, as does any result at or below the Department with an applicable focus. Count complications separately using the GM's range. Add assist successes only if the leader scored at least one success. Successes beyond difficulty give Momentum.
+
+For automatic scoring, use the companion's Roll button to generate your command and enter the results back in the companion.

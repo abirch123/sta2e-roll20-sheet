@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>STA 2e · Roll20 companion</title>
+<style>
+<!--CSS-->
+</style>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #e2e8f0; color: #192e49; font: 14px Arial, sans-serif }
+  button, input, select, textarea { font: inherit }
+  button { cursor: pointer }
+  .charsheet input, .charsheet textarea, .charsheet select { font: 13px Arial, sans-serif }
+  .charsheet { min-width: 580px }
+  .sheet-sta-character { min-height: 100vh }
+  .sheet-sheet-type { flex-wrap: wrap }
+  .sheet-type-selector { flex-wrap: wrap }
+  .sheet-type-pill { min-width: 92px }
+  .sheet-avatar-frame { position: relative; background: #eaeff6; border: 1px dashed #869bb6 }
+  .sheet-avatar-frame button { width: 100%; height: 100%; border: none; background: transparent; padding: 0; color: #254b77; font-weight: bold }
+  .sheet-avatar-frame button:hover { background: #dce7f5 }
+  .sheet-avatar-frame button:focus-visible { outline-offset: -4px }
+  .sheet-avatar-frame button img { width: 100%; height: 100%; object-fit: cover }
+  .sheet-avatar-frame .remove-portrait { position: absolute; top: 8px; right: 8px; border-radius: 15px; width: 26px; height: 26px; font-size: 18px; background: white }
+  .tools { color: #fff; background: #112b4a; border-bottom: 3px solid #dda64a }
+  .bar { max-width: 840px; margin: auto; padding: 16px 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+  .bar h1 { margin: 0 auto 0 0; font-size: 19px; letter-spacing: -.2px }
+  .bar h1 small { display: block; color: #ffcc7b; font-size: 10px; text-transform: uppercase; letter-spacing: 1.55px; margin-bottom: 4px }
+  .bar select { flex: 1 0 170px; min-width: 0; max-width: 248px; background: #f2f6fb; color: #132c48 }
+  .bar button, .bar select, dialog button, #faces { padding: 8px 10px; border: 1px solid #6684a4; border-radius: 5px; font-size: 13px }
+  .bar button { color: white; background: #203f63 }
+  .bar button:hover { border-color: #ffcd78 }
+  .bar #status { flex-basis: 100%; font-size: 12px; color: #c6d7ea; line-height: 1.4 }
+  #status[data-warning] { color: #ffdc94 }
+  .bar #new, dialog .primary { background: #ffce7e; color: #132c48; border-color: #ffce7e; font-weight: bold }
+  dialog { width: min(490px, 95vw); padding: 22px; color: #183352; border: none; border-top: 5px solid #da9f38; border-radius: 9px; box-shadow: 0 16px 64px #061a3466 }
+  dialog::backdrop { background: #10284799 }
+  dialog h2 { font-size: 20px; margin: 0 35px 6px 0; overflow-wrap: anywhere }
+  dialog p, dialog label { line-height: 1.5; font-size: 14px }
+  dialog button { background: white; color: inherit; font-weight: bold }
+  dialog button:hover { box-shadow: 0 0 0 1px #173861 }
+  dialog .close { position: absolute; right: 16px; top: 13px; border: none; font-size: 22px }
+  #summary { margin: 0; color: #405b7a }
+  #macro { display: block; margin: 10px 0; resize: vertical; width: 100%; font: 12px/1.4 monospace; color: #eef6ff; background: #112b4a; padding: 10px; border: none; border-radius: 5px }
+  #score { margin-top: 20px; padding-top: 14px; border-top: 1px solid #d2dce8 }
+  #score label { display: block; margin-bottom: 6px }
+  #score div { display: flex; gap: 6px }
+  #faces { min-width: 0; flex: 1 }
+  #result { display: block; padding: 12px 0 0; font-size: 14px; line-height: 1.55; font-weight: bold }
+  #result:empty { display: none }
+</style>
+</head>
+<body>
+<header class="tools">
+  <div class="bar">
+    <h1><small>STA 2e &nbsp; / &nbsp; Free + Plus</small>Roll20 companion</h1>
+    <select id="records" aria-label="Active record"></select>
+    <button id="new">New record</button>
+    <button id="export">Export</button>
+    <button id="import">Import</button>
+    <button id="remove">Remove</button>
+    <button id="help">Help</button>
+    <span id="status" role="status">Opening local records…</span>
+  </div>
+</header>
+<noscript>Open this file in a browser with JavaScript enabled to save sheets and roll.</noscript>
+<input type="file" id="open" accept=".json,application/json" hidden>
+<input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden>
+<dialog id="guide" aria-labelledby="guide-title">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="guide-title">Play alongside Roll20</h2>
+  <p>Keep this file open beside your game. Each record has six tabs. Use <b>New record</b> for each officer, ship, NPC or GM tracker. Set the name on the appropriate tab.</p>
+  <p>Choose your ratings and click <b>Roll</b>. Copy the command to Roll20 chat, send it, and enter the individual d20 results here to score them. Uncheck <b>Public Roll</b> for a GM whisper. You can also roll locally for private practice.</p>
+  <p>The GM tracks shared pools, tasks, ship stations and damage manually. No data is sent to Roll20 automatically.</p>
+  <p><b>Export</b> saves this record, including notes and portrait, to a JSON file. Export before moving this page or upgrading. <b>Import</b> adds a new record and preserves existing ones.</p>
+  <small>STA 2e · <!--VERSION--></small>
+</dialog>
+<dialog id="dice" aria-labelledby="roll-title">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="roll-title"></h2>
+  <p id="summary"></p>
+  <textarea id="macro" rows="5" aria-label="Roll20 chat command" readonly></textarea>
+  <button id="copy" class="primary">Copy for Roll20</button>
+  <button id="local">Roll locally</button>
+  <p id="copy-status" role="status"></p>
+  <form id="score">
+    <label for="faces">Enter individual d20 results from chat</label>
+    <div><input id="faces" autocomplete="off" required><button>Score dice</button></div>
+  </form>
+  <output id="result" aria-live="polite"></output>
+</dialog>
+<main class="charsheet"><!--SHEET--></main>
+<script>
+(() => {
+  'use strict';
+  <!--HOST-->
+  <!--APP-->
+  // Provide the worker with the same five functions it calls in Roll20.
+  (function (on, getAttrs, setAttrs, startRoll, finishRoll) {
+    <!--WORKER-->
+  })(host.on, host.getAttrs, host.setAttrs, startRoll, finishRoll);
+  openRecord();
+})();
+</script>
+</body>
+</html>

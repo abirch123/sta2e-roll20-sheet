@@ -1,0 +1,14 @@
+STA 2e for Roll20 • Pro and Elite
+=================================
+
+For the game creator. Players who join this game can use the installed sheet with a free account.
+
+1. Start in a test game. Open the files in src with a plain-text editor. Paste sheet.html and sheet.css into Roll20's Custom sheet HTML and CSS fields with Legacy Sanitization off. Save and reload the game.
+
+2. Create one GM-only character named exactly STA-Control. Choose GM Sheet. In Mod Scripts add or replace the STA script using src/api-script.js. Keep only one copy enabled. Save and check the console for “STA: script loaded.”
+
+3. Check Enhanced mode on each participating record, including the tracker, ships, NPCs and existing characters. Run !sta-syncpool as GM. Leave Enhanced mode off for standalone rolls when the Mod is unavailable.
+
+4. Follow docs/roll20-setup.md for bridge configuration, upgrades and the multiplayer checklist. See docs/character-types.md and docs/api-commands.md for reference.
+
+Use the three files from this same ZIP together. The optional talent handout is not included. The sheet supports manual talent entry.
